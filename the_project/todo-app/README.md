@@ -18,18 +18,6 @@ Apply the deployment with `apply` command using declarative configuration with Y
 kubectl apply -f manifests/deployment.yaml
 ```
 
-Edit the deployment's `imagePullPolicy` from the default `Always` to `IfNotPresent`:
-
-```bash
-kubectl edit deployment todo-app-dep
-```
-
-```yaml
-containers:
-  - image: todo-app-dep
-    imagePullPolicy: IfNotPresent
-```
-
 Restart the deployment:
 
 ```bash
