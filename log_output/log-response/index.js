@@ -5,20 +5,10 @@ const app = new Koa()
 const PORT = process.env.PORT || 3000
 
 const directory = path.join('/', 'usr', 'src', 'app', 'files')
-const filePath = path.join(directory, 'image.jpg')
-
-const getFile = async () => new Promise(res => {
-  fs.readFile(filePath, (err, buffer) => {
-    if (err) return console.log('FAILED TO READ FILE', '----------------', err)
-    res(buffer)
-  })
-})
+const filePath = path.join(directory, 'temp.txt')
 
 app.use(async ctx => {
-  if (ctx.path.includes('favicon.ico')) return
-  ctx.body = await getFile()
-  ctx.set('Content-disposition', 'attachment; filename=image.jpg');
-  ctx.set('Content-type', 'image/jpeg');
+  ctx.body = await fs.promises.readFile(filePath, 'utf8')
   ctx.status = 200
 });
 

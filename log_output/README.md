@@ -3,19 +3,21 @@
 Turn the Dockerfile to an image:
 
 ```bash
-docker build . -t log-output
+log-generator % docker build . -t log-generator
+log-response % docker build . -t log-response
 ```
 
 Use local images with k3d:
 
 ```bash
-k3d image import log-output
+log-generator % k3d image import log-generator
+log-response % k3d image import log-response
 ```
 
-Apply the deployment with `apply` command using declarative configuration with YAML:
+Apply the manifests with `apply` command using declarative configuration with YAML:
 
 ```bash
-kubectl apply -f manifests/deployment.yaml
+log_output % kubectl apply -f manifests
 ```
 
 Restart the deployment:
