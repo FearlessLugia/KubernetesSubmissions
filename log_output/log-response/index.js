@@ -10,7 +10,14 @@ const pingpongPath = path.join(directory, 'pingpong.txt')
 
 app.use(async ctx => {
   ctx.body = await fs.promises.readFile(filePath, 'utf8')
-  ctx.body += await fs.promises.readFile(pingpongPath, 'utf8')
+
+  try {
+    const pingpong = await fs.promises.readFile(pingpongPath, 'utf8')
+    ctx.body += `\n${pingpong}`
+  } catch (err) {
+    if (err.code !== 'ENOENT') throw err
+  }
+
   ctx.status = 200
 });
 
