@@ -54,3 +54,9 @@ See the output:
 
 Server started in port 3456
 ```
+
+### 1.5
+
+```bash
+kubectl port-forward todo-app-dep-845b7f6d4c-jsgpg 3003:3456
+```
