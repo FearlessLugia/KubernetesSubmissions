@@ -12,6 +12,10 @@ spec:
       labels:
         app: ping-pong
     spec:
+      volumes:
+        - name: shared-file
+          persistentVolumeClaim:
+            claimName: log-claim
       containers:
         - name: ping-pong
           image: ping-pong
@@ -19,3 +23,6 @@ spec:
           env:
             - name: PORT
               value: '3456'
+          volumeMounts:
+            - name: shared-file
+              mountPath: /usr/src/app/files

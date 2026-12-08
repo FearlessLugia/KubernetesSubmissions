@@ -6,9 +6,11 @@ const PORT = process.env.PORT || 3000
 
 const directory = path.join('/', 'usr', 'src', 'app', 'files')
 const filePath = path.join(directory, 'temp.txt')
+const pingpongPath = path.join(directory, 'pingpong.txt')
 
 app.use(async ctx => {
   ctx.body = await fs.promises.readFile(filePath, 'utf8')
+  ctx.body += await fs.promises.readFile(pingpongPath, 'utf8')
   ctx.status = 200
 });
 

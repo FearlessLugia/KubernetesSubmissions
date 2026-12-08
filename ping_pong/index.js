@@ -1,14 +1,22 @@
 import 'dotenv/config'
 import express from 'express'
+import fs from 'fs'
+import path from 'path'
 
 const app = express()
 
 let count = 0
 
-app.get('/pingpong', (req, res) => {
-  const s = `pong ${count}`
-  count++
+const directory = path.join('/', 'usr', 'src', 'app', 'files')
+const filePath = path.join(directory, 'pingpong.txt')
 
+app.get('/pingpong', async (req, res) => {
+  const s = `pong ${count}`
+
+  await new Promise(res => fs.mkdir(directory, () => res()))
+  await fs.promises.writeFile(filePath, `Ping / Pongs: ${count}`, 'utf8')
+
+  count++
   res.send(s)
 })
 
