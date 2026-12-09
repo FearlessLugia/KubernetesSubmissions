@@ -5,6 +5,8 @@ const axios = require('axios')
 const express = require('express')
 const app = express()
 
+app.use(express.static(path.join(__dirname, 'public')))
+
 const directory = path.join('/', 'usr', 'src', 'app', 'files')
 const filePath = path.join(directory, 'image.jpg')
 
@@ -23,7 +25,7 @@ app.get('/image', async (req, res) => {
     return
   }
 
-  await new Promise(res => fs.mkdir(directory, (err) => res()))
+  await new Promise(res => fs.mkdir(directory, () => res()))
   const response = await axios.get('https://picsum.photos/200', { responseType: 'stream' })
   response.data.pipe(fs.createWriteStream(filePath))
 

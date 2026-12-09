@@ -18,6 +18,7 @@ My solution for DevOps with Kubernetes at the University of Helsinki
 - [1.10](https://github.com/FearlessLugia/KubernetesSubmissions/tree/1.10/log_output)
 - [1.11](https://github.com/FearlessLugia/KubernetesSubmissions/tree/1.11)
 - [1.12](https://github.com/FearlessLugia/KubernetesSubmissions/tree/1.12/the_project/todo-app)
+- [1.13](https://github.com/FearlessLugia/KubernetesSubmissions/tree/1.13/the_project/todo-app)
 
 
 ## Course Link
