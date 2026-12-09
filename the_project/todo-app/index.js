@@ -31,9 +31,7 @@ app.get('/image', async (req, res) => {
 })
 
 app.get('/', (req, res) => {
-  res.send(`<h1>Todo App</h1>
-<img src='/image' alt='a random image'>
-<p>DevOps with Kubernetes 2026</p>`)
+  res.sendFile(path.join(__dirname, 'index.html'))
 })
 
 const PORT = process.env.PORT || 3001
