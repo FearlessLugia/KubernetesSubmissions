@@ -13,11 +13,15 @@ const filePath = path.join(directory, 'pingpong.txt')
 app.get('/pingpong', async (req, res) => {
   const s = `pong ${count}`
 
-  await new Promise(res => fs.mkdir(directory, () => res()))
-  await fs.promises.writeFile(filePath, `Ping / Pongs: ${count}`, 'utf8')
+  // await new Promise(res => fs.mkdir(directory, () => res()))
+  // await fs.promises.writeFile(filePath, `Ping / Pongs: ${count}`, 'utf8')
 
   count++
   res.send(s)
+})
+
+app.get('/pings', (req, res) => {
+  res.send(`Ping / Pongs: ${count}`)
 })
 
 const PORT = process.env.PORT || 3001

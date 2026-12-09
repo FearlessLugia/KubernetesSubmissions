@@ -20,6 +20,10 @@ My solution for DevOps with Kubernetes at the University of Helsinki
 - [1.12](https://github.com/FearlessLugia/KubernetesSubmissions/tree/1.12/the_project/todo-app)
 - [1.13](https://github.com/FearlessLugia/KubernetesSubmissions/tree/1.13/the_project/todo-app)
 
+### Chapter 3
+
+- [2.1](https://github.com/FearlessLugia/KubernetesSubmissions/tree/2.1)
+
 
 ## Course Link
 
