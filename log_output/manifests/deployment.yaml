@@ -46,3 +46,5 @@ spec:
                 configMapKeyRef:
                   name: log-configmap
                   key: message
+            - name: PING_PONG_URL
+              value: 'http://ping-pong-svc:2345/'

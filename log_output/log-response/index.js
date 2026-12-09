@@ -9,12 +9,14 @@ const directory = path.join('/', 'usr', 'src', 'app', 'files')
 const filePath = path.join(directory, 'temp.txt')
 const informationPath = path.join(directory, 'information.txt')
 
+const pingPong = axios.create({ baseURL: process.env.PING_PONG_URL})
+
 app.use(async ctx => {
   const info = await fs.promises.readFile(informationPath, 'utf8')
 
   const log = await fs.promises.readFile(filePath, 'utf8')
 
-  const { data: pings } = await axios.get('http://ping-pong-svc:2345/pings')
+  const { data: pings } = await pingPong.get('/pings')
 
   ctx.body = [
     `file content: ${info}`,
