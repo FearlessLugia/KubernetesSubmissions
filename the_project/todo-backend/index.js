@@ -11,7 +11,9 @@ app.get('/todos', async (req, res) => {
 })
 
 app.post('/todos', async (req, res) => {
-  todos.push(req.body)
+  const { title } = req.body
+  todos.push(title)
+  res.sendStatus(201)
 })
 
 const PORT = process.env.PORT || 3001
