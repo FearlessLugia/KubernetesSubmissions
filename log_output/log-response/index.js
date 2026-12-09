@@ -7,20 +7,21 @@ const PORT = process.env.PORT || 3000
 
 const directory = path.join('/', 'usr', 'src', 'app', 'files')
 const filePath = path.join(directory, 'temp.txt')
-const pingpongPath = path.join(directory, 'pingpong.txt')
+const informationPath = path.join(directory, 'information.txt')
 
 app.use(async ctx => {
-  ctx.body = await fs.promises.readFile(filePath, 'utf8')
+  const info = await fs.promises.readFile(informationPath, 'utf8')
 
-  try {
-    // const pingpong = await fs.promises.readFile(pingpongPath, 'utf8')
-    const pingpong = await axios.get('http://ping-pong-svc:2345/pings')
+  const log = await fs.promises.readFile(filePath, 'utf8')
 
-    ctx.body += `\n${pingpong.data}`
-  } catch (err) {
-    if (err.code !== 'ENOENT') throw err
-  }
+  const { data: pings } = await axios.get('http://ping-pong-svc:2345/pings')
 
+  ctx.body = [
+    `file content: ${info}`,
+    `env variable: MESSAGE=${process.env.MESSAGE}`,
+    log,
+    pings
+  ].join('\n')
   ctx.status = 200
 });
 

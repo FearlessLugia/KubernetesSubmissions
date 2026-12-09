@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: log-configmap
+data:
+  information.txt: 'this text is from file'
+  message: 'hello world'

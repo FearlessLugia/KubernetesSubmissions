@@ -17,6 +17,12 @@ spec:
         - name: shared-file
           persistentVolumeClaim:
             claimName: log-claim
+        - name: config
+          configMap:
+            name: log-configmap
+            items:
+              - key: information.txt
+                path: information.txt
       containers:
         - name: log-generator
           image: log-generator
@@ -30,3 +36,13 @@ spec:
           volumeMounts:
             - name: shared-file
               mountPath: /usr/src/app/files
+            - name: config
+              mountPath: /usr/src/app/files/information.txt
+              subPath: information.txt
+              readOnly: true
+          env:
+            - name: MESSAGE
+              valueFrom:
+                configMapKeyRef:
+                  name: log-configmap
+                  key: message
