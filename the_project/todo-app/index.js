@@ -19,6 +19,8 @@ const fileAvailable = async () => new Promise(res => {
   })
 })
 
+const picsum = axios.create({baseURL: process.env.IMAGE_URL})
+
 app.get('/image', async (req, res) => {
   if (await fileAvailable()) {
     res.sendFile(filePath)
@@ -26,7 +28,7 @@ app.get('/image', async (req, res) => {
   }
 
   await new Promise(res => fs.mkdir(directory, () => res()))
-  const response = await axios.get('https://picsum.photos/200', { responseType: 'stream' })
+  const response = await picsum.get('/200', { responseType: 'stream' })
   response.data.pipe(fs.createWriteStream(filePath))
 
   res.sendFile(filePath)
