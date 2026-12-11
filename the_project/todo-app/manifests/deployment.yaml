@@ -26,6 +26,10 @@ spec:
               value: '3456'
             - name: IMAGE_URL
               value: 'https://picsum.photos/'
+            - name: IMAGE_DIR
+              value: '/usr/src/app/files'
+            - name: IMAGE_CACHE_TTL_MS
+              value: 10 * 60 * 1000
           volumeMounts:
             - name: shared-file
               mountPath: /usr/src/app/files

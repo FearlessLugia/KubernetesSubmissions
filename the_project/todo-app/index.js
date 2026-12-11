@@ -7,14 +7,14 @@ const app = express()
 
 app.use(express.static(path.join(__dirname, 'public')))
 
-const directory = path.join('/', 'usr', 'src', 'app', 'files')
+const directory = process.env.IMAGE_DIR
 const filePath = path.join(directory, 'image.jpg')
 
 const fileAvailable = async () => new Promise(res => {
   fs.stat(filePath, (err, stats) => {
     if (err || !stats) return res(false)
 
-    const available = Date.now() - stats.mtimeMs < 10 * 60 * 1000
+    const available = Date.now() - stats.mtimeMs < process.env.IMAGE_CACHE_TTL_MS
     return res(available)
   })
 })
