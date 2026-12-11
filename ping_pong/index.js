@@ -24,7 +24,7 @@ app.get('/pings', (req, res) => {
   res.send(`Ping / Pongs: ${count}`)
 })
 
-const PORT = process.env.PORT || 3001
+const PORT = process.env.PORT
 app.listen(PORT, () => {
   console.log(`Server started in port ${PORT}`)
 })

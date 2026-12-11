@@ -2,7 +2,7 @@ const Koa = require('koa')
 const path = require('path')
 const fs = require('fs')
 const app = new Koa()
-const PORT = process.env.PORT || 3001
+const PORT = process.env.PORT
 const { randomUUID } = require('node:crypto')
 
 const directory = path.join('/', 'usr', 'src', 'app', 'files')
