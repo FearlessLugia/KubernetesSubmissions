@@ -14,12 +14,10 @@ const fileAvailable = async () => new Promise(res => {
   fs.stat(filePath, (err, stats) => {
     if (err || !stats) return res(false)
 
-    const available = Date.now() - stats.mtimeMs < process.env.IMAGE_CACHE_TTL_MS
+    const available = Date.now() - stats.mtimeMs < Number(process.env.IMAGE_CACHE_TTL_MS)
     return res(available)
   })
 })
-
-const picsum = axios.create({baseURL: process.env.IMAGE_URL})
 
 app.get('/image', async (req, res) => {
   if (await fileAvailable()) {
@@ -28,7 +26,7 @@ app.get('/image', async (req, res) => {
   }
 
   await new Promise(res => fs.mkdir(directory, () => res()))
-  const response = await picsum.get('/200', { responseType: 'stream' })
+  const response = await axios.get(process.env.IMAGE_URL, { responseType: 'stream' })
   response.data.pipe(fs.createWriteStream(filePath))
 
   res.sendFile(filePath)
