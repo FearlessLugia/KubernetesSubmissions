@@ -48,3 +48,5 @@ spec:
                   key: message
             - name: PING_PONG_URL
               value: 'http://ping-pong-svc:2345/'
+            - name: FILE_DIR
+              value: '/usr/src/app/files'

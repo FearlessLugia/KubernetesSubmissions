@@ -5,7 +5,7 @@ const axios = require('axios')
 const app = new Koa()
 const PORT = process.env.PORT || 3000
 
-const directory = path.join('/', 'usr', 'src', 'app', 'files')
+const directory = process.env.FILE_DIR
 const filePath = path.join(directory, 'temp.txt')
 const informationPath = path.join(directory, 'information.txt')
 
