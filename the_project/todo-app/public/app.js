@@ -11,7 +11,7 @@ const loadTodos = async () => {
 
   for (const todo of todos) {
     const item = document.createElement('li')
-    item.textContent = todo
+    item.textContent = todo.title
     list.appendChild(item)
   }
 }
