@@ -1,19 +1,30 @@
 apiVersion: batch/v1
 kind: CronJob
 metadata:
-  name: title
+  name: wiki-random
+  namespace: project
 spec:
-  schedule: "* * * * *" #	Run every minute
+  schedule: "0 * * * *" #	Run every hour at :00
   jobTemplate:
     spec:
       template:
         spec:
           containers:
-            - name: title
-              image: busybox:latest
+            - name: wiki-random
+              image: curlimages/curl:latest
               imagePullPolicy: IfNotPresent
               command:
                 - /bin/sh
                 - -c
-                - date; echo Hello!
+                - |
+                  set -e
+                  
+                  URL=$(curl -sI https://en.wikipedia.org/wiki/Special:Random | grep -i '^location:' | awk '{print $2}' | tr -d '\r')
+                  
+                  curl -fsS http://todo-backend-svc:2345/todos \
+                    -H "Content-Type: application/json" \
+                    -d "{\"title\": \"Read https:$URL\"}"
+                  
+                  echo
+                  echo Done
           restartPolicy: OnFailure

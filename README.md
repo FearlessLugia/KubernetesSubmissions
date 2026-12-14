@@ -30,6 +30,7 @@ My solution for DevOps with Kubernetes at the University of Helsinki
 - [2.6](https://github.com/FearlessLugia/KubernetesSubmissions/tree/2.6)
 - [2.7](https://github.com/FearlessLugia/KubernetesSubmissions/tree/2.7)
 - [2.8](https://github.com/FearlessLugia/KubernetesSubmissions/tree/2.8/the_project)
+- [2.9](https://github.com/FearlessLugia/KubernetesSubmissions/tree/2.9/the_project/todo-backend)
 
 
 ## Course Link

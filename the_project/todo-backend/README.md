@@ -66,3 +66,11 @@ Prisma init:
 ```bash
 npx prisma init --datasource-provider postgresql --generator-provider prisma-client-js
 ```
+
+### 2.9 CronJob
+
+Run a single job from `CronJob` for testing:
+
+```bash
+kubectl create job --from=cronjob/wiki-random wiki-test -n project
+```
