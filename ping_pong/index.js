@@ -1,27 +1,25 @@
 import 'dotenv/config'
 import express from 'express'
-import fs from 'fs'
-import path from 'path'
+import db from './lib/prisma.js'
 
 const app = express()
 
-let count = 0
-
-const directory = path.join('/', 'usr', 'src', 'app', 'files')
-const filePath = path.join(directory, 'pingpong.txt')
-
 app.get('/pingpong', async (req, res) => {
-  const s = `pong ${count}`
+  const counter = await db.counter.upsert({
+    where: { id: 1 },
+    update: { count: { increment: 1 } },
+    create: { id: 1, count: 0 }
+  })
 
-  // await new Promise(res => fs.mkdir(directory, () => res()))
-  // await fs.promises.writeFile(filePath, `Ping / Pongs: ${count}`, 'utf8')
-
-  count++
-  res.send(s)
+  res.send(`pong ${counter.count}`)
 })
 
-app.get('/pings', (req, res) => {
-  res.send(`Ping / Pongs: ${count}`)
+app.get('/pings', async (req, res) => {
+  const counter = await db.counter.findUnique({
+    where: { id: 1 },
+  })
+
+  res.send(`Ping / Pongs: ${counter?.count ?? 0}`)
 })
 
 const PORT = process.env.PORT
