@@ -1,4 +1,4 @@
-# Log output app
+# Ping Pong
 
 Turn the Dockerfile to an image:
 
@@ -41,4 +41,28 @@ ping_pong % kubectl logs -f ping-pong-dep-964bcc6f5-7gvvx
 > node index.js
 
 Server started in port 3456
+```
+
+### 2.7 Use `secret.enc.yaml`
+
+Create a key-pair first:
+
+```bash
+$ age-keygen -o key.txt
+  Public key: age17mgq9ygh23q0cr00mjn0dfn8msak0apdy0ymjv5k50qzy75zmfkqzjdam4
+```
+
+Encrypt the values in the file `secret.yaml`:
+
+```bash
+$ sops --encrypt \
+       --age age17mgq9ygh23q0cr00mjn0dfn8msak0apdy0ymjv5k50qzy75zmfkqzjdam4 \
+       --encrypted-regex '^(data)$' \
+       secret.yaml > secret.enc.yaml
+```
+
+Prisma init:
+
+```bash
+npx prisma init --datasource-provider postgresql --generator-provider prisma-client-js
 ```
