@@ -1,43 +1,47 @@
 apiVersion: v1
 kind: Service
 metadata:
-  name: redis-svc
+  name: postgres-svc
   labels:
-    app: redis
+    app: postgres
 spec:
   ports:
-  - port: 6379
+  - port: 5432
     name: web
   clusterIP: None
   selector:
-    app: redisapp
+    app: postgresapp
 ---
 apiVersion: apps/v1
 kind: StatefulSet
 metadata:
-  name: redis-ss
+  name: postgres-ss
 spec:
-  serviceName: redis-svc
-  replicas: 2
+  serviceName: postgres-svc
+  replicas: 1
   selector:
     matchLabels:
-      app: redisapp
+      app: postgresapp
   template:
     metadata:
       labels:
-        app: redisapp
+        app: postgresapp
     spec:
       containers:
-        - name: redisfiller
-          image: jakousa/dwk-app5:54203329200143875187753026f4e93a1305ae26
-        - name: redis
-          image: redis:5.0
+        - name: postgres
+          image: postgres
           ports:
             - name: web
-              containerPort: 6379
+              containerPort: 5432
           volumeMounts:
             - name: data
               mountPath: /data
+          env:
+            - name: POSTGRES_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: postgres-password
+                  key: PG_PASSWORD
   volumeClaimTemplates:
     - metadata:
         name: data
