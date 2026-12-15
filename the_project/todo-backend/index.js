@@ -1,5 +1,5 @@
-require('dotenv/config')
-const express = require('express')
+import 'dotenv/config'
+import express from 'express'
 import db from './lib/prisma.js'
 
 const app = express()
@@ -8,8 +8,8 @@ app.use(express.json())
 
 
 app.get('/todos', async (req, res) => {
-  const todos = await db.todos.findMany({
-    order: { id: 'asc'},
+  const todos = await db.todo.findMany({
+    orderBy: { id: 'asc'},
   })
 
   res.send(todos)
@@ -18,9 +18,15 @@ app.get('/todos', async (req, res) => {
 app.post('/todos', async (req, res) => {
   const { title } = req.body
 
-  const todo = await db.todos.create({
+  if (title.length > 140) {
+    console.log(`Rejected todo: ${title}`)
+    return res.status(400).send('Todo is too long')
+  }
+
+  const todo = await db.todo.create({
     data: { title }
   })
+  console.log(`Created todo: ${title}`)
 
   res.status(201).json(todo)
 })
