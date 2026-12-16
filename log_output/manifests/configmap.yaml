@@ -1,6 +1,7 @@
 apiVersion: v1
 kind: ConfigMap
 metadata:
+  namespace: exercises
   name: log-configmap
 data:
   information.txt: 'this text is from file'
