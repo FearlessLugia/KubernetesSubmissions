@@ -6,6 +6,10 @@ const app = express()
 
 app.use(express.json())
 
+// health check
+app.get('/', (req, res) => {
+  res.sendStatus(200)
+})
 
 app.get('/todos', async (req, res) => {
   const todos = await db.todo.findMany({
