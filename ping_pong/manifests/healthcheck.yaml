@@ -1,0 +1,17 @@
+# nonk8s
+apiVersion: networking.gke.io/v1
+kind: HealthCheckPolicy
+metadata:
+  name: ping-pong-health
+  namespace: exercises
+spec:
+  targetRef:
+    group: ""
+    kind: Service
+    name: ping-pong-svc
+  default:
+    config:
+      type: HTTP
+      httpHealthCheck:
+        portSpecification: USE_SERVING_PORT
+        requestPath: /pings
