@@ -40,8 +40,9 @@ My solution for DevOps with Kubernetes at the University of Helsinki
 - [3.3](https://github.com/FearlessLugia/KubernetesSubmissions/tree/3.3)
 - [3.4](https://github.com/FearlessLugia/KubernetesSubmissions/tree/3.4)
 - [3.5](https://github.com/FearlessLugia/KubernetesSubmissions/tree/3.5/the_project)
-- [3.6](https://github.com/FearlessLugia/KubernetesSubmissions/tree/3.6/the_project)
-- [3.7](https://github.com/FearlessLugia/KubernetesSubmissions/tree/3.7/the_project)
+- [3.6](https://github.com/FearlessLugia/KubernetesSubmissions/tree/3.6)
+- [3.7](https://github.com/FearlessLugia/KubernetesSubmissions/tree/3.7)
+- [3.8](https://github.com/FearlessLugia/KubernetesSubmissions/tree/3.8)
 
 
 ## Course Link
