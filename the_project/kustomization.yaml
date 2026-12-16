@@ -8,7 +8,6 @@ resources:
   - todo-backend/manifests/cronjob.yaml
   - todo-backend/manifests/deployment.yaml
   - todo-backend/manifests/postgres-statefulset.yaml
-  - todo-backend/manifests/secret.yaml
   - todo-backend/manifests/service.yaml
 images:
   - name: todo-app

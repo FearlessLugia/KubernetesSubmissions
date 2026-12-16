@@ -14,7 +14,7 @@ My solution for DevOps with Kubernetes at the University of Helsinki
 - [1.6](https://github.com/FearlessLugia/KubernetesSubmissions/tree/1.6/the_project/todo-app)
 - [1.7](https://github.com/FearlessLugia/KubernetesSubmissions/tree/1.7/log_output)
 - [1.8](https://github.com/FearlessLugia/KubernetesSubmissions/tree/1.8/the_project/todo-app)
-- [1.9](https://github.com/FearlessLugia/KubernetesSubmissions/tree/1.9/ping-pong)
+- [1.9](https://github.com/FearlessLugia/KubernetesSubmissions/tree/1.9/ping_pong)
 - [1.10](https://github.com/FearlessLugia/KubernetesSubmissions/tree/1.10/log_output)
 - [1.11](https://github.com/FearlessLugia/KubernetesSubmissions/tree/1.11)
 - [1.12](https://github.com/FearlessLugia/KubernetesSubmissions/tree/1.12/the_project/todo-app)
@@ -40,6 +40,7 @@ My solution for DevOps with Kubernetes at the University of Helsinki
 - [3.3](https://github.com/FearlessLugia/KubernetesSubmissions/tree/3.3)
 - [3.4](https://github.com/FearlessLugia/KubernetesSubmissions/tree/3.4)
 - [3.5](https://github.com/FearlessLugia/KubernetesSubmissions/tree/3.5/the_project)
+- [3.6](https://github.com/FearlessLugia/KubernetesSubmissions/tree/3.6/the_project)
 
 
 ## Course Link
