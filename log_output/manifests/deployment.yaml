@@ -27,13 +27,13 @@ spec:
                 path: information.txt
       containers:
         - name: log-generator
-          image: fearlesslugia/log-generator:3.2
+          image: log-generator
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: shared-file
               mountPath: /usr/src/app/files
         - name: log-response
-          image: fearlesslugia/log-response:4.1
+          image: log-response
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: shared-file
