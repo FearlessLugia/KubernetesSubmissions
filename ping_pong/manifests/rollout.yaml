@@ -1,3 +1,4 @@
+# nonk8s
 apiVersion: argoproj.io/v1alpha1
 kind: Rollout
 metadata:
@@ -11,6 +12,9 @@ spec:
     canary:
       steps:
         - setWeight: 25
+        - analysis:
+            templates:
+              - templateName: restart-rate
         - pause:
             duration: 30s
         - setWeight: 50
