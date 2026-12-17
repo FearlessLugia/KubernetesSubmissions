@@ -23,6 +23,18 @@ spec:
         - name: todo-app
           image: todo-app
           imagePullPolicy: IfNotPresent
+          readinessProbe:
+            initialDelaySeconds: 10 # Initial delay until the readiness is tested
+            periodSeconds: 5 # How often to test
+            httpGet:
+              path: /healthz
+              port: 3456
+          livenessProbe:
+            initialDelaySeconds: 20 # Initial delay until the liveness is tested
+            periodSeconds: 5 # How often to test
+            httpGet:
+              path: /healthz
+              port: 3456
           resources:
             requests:
               cpu: '25m'

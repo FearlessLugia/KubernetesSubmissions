@@ -11,6 +11,20 @@ app.get('/', (req, res) => {
   res.sendStatus(200)
 })
 
+app.get('/readyz', async (req, res) => {
+  try {
+    await db.todo.findFirst()
+
+    res.sendStatus(200)
+  } catch {
+    res.sendStatus(500)
+  }
+})
+
+app.get('/healthz', (req, res) => {
+  res.sendStatus(200)
+})
+
 app.get('/todos', async (req, res) => {
   const todos = await db.todo.findMany({
     orderBy: { id: 'asc'},

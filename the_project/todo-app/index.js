@@ -5,6 +5,32 @@ const axios = require('axios')
 const express = require('express')
 const app = express()
 
+let isHealthy = true
+
+app.use((req, res, next) => {
+  if (!isHealthy && req.path !== '/healthz') {
+    return res.status(503).send(`
+      <h1>System Failure. </h1>
+      <p>The Todo App is currently unhealthy. Please wait for recovery. </p>
+    `)
+  }
+
+  next()
+})
+
+app.post('/break-app', async (req, res) => {
+  isHealthy = false
+  res.sendStatus(200)
+})
+
+app.get('/healthz', (req, res) => {
+  if (!isHealthy) {
+    return res.status(500).json({ status: "unhealthy" })
+  }
+
+  return res.status(200).json({ status: "ok" })
+})
+
 app.use(express.static(path.join(__dirname, 'public')))
 
 const directory = process.env.IMAGE_DIR

@@ -12,7 +12,7 @@ resources:
 images:
   - name: todo-app
     newName: fearlesslugia/todo-app
-    newTag: "3.5"
+    newTag: "4.2.3"
   - name: todo-backend
     newName: fearlesslugia/todo-backend
-    newTag: "3.5"
+    newTag: "4.2"

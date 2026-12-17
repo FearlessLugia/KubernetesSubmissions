@@ -38,3 +38,15 @@ const addTodo = async () => {
   input.value = ''
   await loadTodos()
 }
+
+const breakApp = async () => {
+  const response = await fetch('/break-app', {
+    method: 'POST'
+  })
+
+  if (!response.ok) {
+    throw new Error(response.statusText)
+  }
+
+  window.location.reload()
+}
