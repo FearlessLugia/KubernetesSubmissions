@@ -5,6 +5,8 @@ metadata:
   name: log-output-dep
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: log-output
@@ -31,7 +33,7 @@ spec:
             - name: shared-file
               mountPath: /usr/src/app/files
         - name: log-response
-          image: fearlesslugia/log-response:3.2
+          image: fearlesslugia/log-response:4.1
           imagePullPolicy: IfNotPresent
           volumeMounts:
             - name: shared-file

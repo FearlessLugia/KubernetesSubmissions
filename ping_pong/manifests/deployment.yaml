@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: ping-pong
-          image: fearlesslugia/ping-pong:3.4
+          image: fearlesslugia/ping-pong:4.1.1
           imagePullPolicy: IfNotPresent
           env:
             - name: PORT
