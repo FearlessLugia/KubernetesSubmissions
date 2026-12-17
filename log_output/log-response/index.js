@@ -12,6 +12,17 @@ const informationPath = path.join(directory, 'information.txt')
 const pingPong = axios.create({ baseURL: process.env.PING_PONG_URL})
 
 app.use(async ctx => {
+  if (ctx.path === '/healthz') {
+    try {
+      await pingPong.get('/pings')
+      ctx.status = 200
+    } catch {
+      ctx.status = 503
+    }
+
+    return
+  }
+
   const info = await fs.promises.readFile(informationPath, 'utf8')
 
   const log = await fs.promises.readFile(filePath, 'utf8')

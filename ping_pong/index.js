@@ -16,10 +16,22 @@ app.get('/', async (req, res) => {
 
 app.get('/pings', async (req, res) => {
   const counter = await db.counter.findUnique({
-    where: { id: 1 },
+    where: { id: 1 }
   })
 
   res.send(`Ping / Pongs: ${counter?.count ?? 0}`)
+})
+
+app.get('/healthz', async (req, res) => {
+  try {
+    await db.counter.findUnique({
+      where: { id: 1 }
+    })
+
+    res.sendStatus(200)
+  } catch {
+    res.sendStatus(500)
+  }
 })
 
 const PORT = process.env.PORT
