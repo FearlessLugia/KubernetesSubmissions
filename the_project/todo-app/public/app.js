@@ -11,7 +11,21 @@ const loadTodos = async () => {
 
   for (const todo of todos) {
     const item = document.createElement('li')
-    item.textContent = todo.title
+    item.textContent = `${todo.title}\t`
+
+    if (todo.done) {
+      item.style.textDecoration = 'line-through'
+
+      const done = document.createElement('strong')
+      done.textContent = 'Done'
+      item.appendChild(done)
+    } else {
+      const button = document.createElement('button')
+      button.textContent = 'Mark done'
+      button.onclick = () => markAsDone(todo.id)
+      item.appendChild(button)
+    }
+
     list.appendChild(item)
   }
 }
@@ -49,4 +63,16 @@ const breakApp = async () => {
   }
 
   window.location.reload()
+}
+
+const markAsDone = async (id) => {
+  const response = await fetch(`/todos/${id}`, {
+    method: 'PUT',
+  })
+
+  if (!response.ok) {
+    throw new Error(response.statusText)
+  }
+
+  await loadTodos()
 }

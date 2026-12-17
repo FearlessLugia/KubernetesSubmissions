@@ -50,7 +50,11 @@ app.post('/todos', async (req, res) => {
 })
 
 app.put('/todos/:id', async (req, res) => {
-  const { id } = Number(req.params.id)
+  const id = Number(req.params.id)
+
+  if (!Number.isInteger(id) || id < 1) {
+    return res.sendStatus(400)
+  }
 
   const existing = await db.todo.findUnique({ where: { id } })
   if (!existing) {
