@@ -54,6 +54,7 @@ My solution for DevOps with Kubernetes at the University of Helsinki
 - [4.2](https://github.com/FearlessLugia/KubernetesSubmissions/tree/4.2/the_project)
 - [4.3](https://github.com/FearlessLugia/KubernetesSubmissions/tree/4.3/answers/4.3.md)
 - [4.4](https://github.com/FearlessLugia/KubernetesSubmissions/tree/4.4/ping_pong/manifests)
+- [4.5](https://github.com/FearlessLugia/KubernetesSubmissions/tree/4.5/the_project)
 
 ## Course Link
 

@@ -49,6 +49,26 @@ app.post('/todos', async (req, res) => {
   res.status(201).json(todo)
 })
 
+app.put('/todos/:id', async (req, res) => {
+  const { id } = Number(req.params.id)
+
+  const existing = await db.todo.findUnique({ where: { id } })
+  if (!existing) {
+    return res.sendStatus(404)
+  }
+
+  if (existing.done) {
+    return res.json(existing)
+  }
+
+  const updated = await db.todo.update({
+    where: { id },
+    data: { done: true }
+  })
+
+  res.json(updated)
+})
+
 const PORT = process.env.PORT
 app.listen(PORT, () => {
   console.log(`Server started in port ${PORT}`)

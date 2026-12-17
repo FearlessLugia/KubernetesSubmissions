@@ -15,4 +15,4 @@ images:
     newTag: "4.2.3"
   - name: todo-backend
     newName: fearlesslugia/todo-backend
-    newTag: "4.2"
+    newTag: "4.5"
