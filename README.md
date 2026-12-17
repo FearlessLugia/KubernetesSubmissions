@@ -45,7 +45,7 @@ My solution for DevOps with Kubernetes at the University of Helsinki
 - [3.8](https://github.com/FearlessLugia/KubernetesSubmissions/tree/3.8/.github/workflows/delete-branch.yaml)
 - 3.9
 - 3.10
-- 3.11
+- [3.11](https://github.com/FearlessLugia/KubernetesSubmissions/tree/3.11)
 - [3.12](https://github.com/FearlessLugia/KubernetesSubmissions/tree/3.12/answers/3.12.md)
 
 

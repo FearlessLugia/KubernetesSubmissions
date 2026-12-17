@@ -17,6 +17,13 @@ spec:
         - name: todo-backend
           image: todo-backend
           imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: '50m'
+              memory: '128Mi'
+            limits:
+              cpu: '500m'
+              memory: '512Mi'
           env:
             - name: PORT
               value: '3456'

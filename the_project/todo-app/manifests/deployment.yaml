@@ -23,6 +23,13 @@ spec:
         - name: todo-app
           image: todo-app
           imagePullPolicy: IfNotPresent
+          resources:
+            requests:
+              cpu: '25m'
+              memory: '64Mi'
+            limits:
+              cpu: '200m'
+              memory: '256Mi'
           env:
             - name: PORT
               value: '3456'
