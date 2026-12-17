@@ -2,17 +2,17 @@
 apiVersion: argoproj.io/v1alpha1
 kind: AnalysisTemplate
 metadata:
-  name: restart-rate
+  namespace: exercises
+  name: cpu-usage-rate
 spec:
   metrics:
-    - name: restart-rate
-      initialDelay: 2m
-      successCondition: result < 2
+    - name: cpu-usage-rate
+      initialDelay: 1m
+      interval: 1m
+      count: 5
+      failureLimit: 0
+      successCondition: result < 0.0001
       provider:
         prometheus:
-          address: http://kube-prometheus-stack-1602-prometheus.prometheus.svc.cluster.local:9090 # DNS name for my Prometheus, find yours with kubectl describe svc ...
-          query: |
-            scalar(
-              sum(kube_pod_container_status_restarts_total{namespace="default", container="flaky-update"}) -
-              sum(kube_pod_container_status_restarts_total{namespace="default", container="flaky-update"} offset 2m)
-            )
+          address: http://prom-prometheus-server.monitoring.svc.cluster.local:80 # DNS name for my Prometheus, find yours with kubectl describe svc ...
+          query: scalar(sum(rate(container_cpu_usage_seconds_total{namespace="exercises", container!=""}[5m])))

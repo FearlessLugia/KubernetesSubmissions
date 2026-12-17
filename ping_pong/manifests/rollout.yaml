@@ -2,41 +2,44 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Rollout
 metadata:
-  name: flaky-update-dep
+  namespace: exercises
+  name: ping-pong-dep
 spec:
-  replicas: 4
+  replicas: 2
   selector:
     matchLabels:
-      app: flaky-update
+      app: ping-pong
   strategy:
     canary:
       steps:
-        - setWeight: 25
+        - setWeight: 50
         - analysis:
             templates:
-              - templateName: restart-rate
-        - pause:
-            duration: 30s
-        - setWeight: 50
-        - pause:
-            duration: 30s
+              - templateName: cpu-usage-rate
   template:
     metadata:
       labels:
-        app: flaky-update
+        app: ping-pong
     spec:
       containers:
-        - name: flaky-update
-          image: mluukkai/dwk-app8:v1
+        - name: ping-pong
+          image: fearlesslugia/ping-pong:4.1.1
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: VERSION
+              value: '4.4'
+            - name: PORT
+              value: '3456'
+            - name: PG_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: PG_PASSWORD
+                  name: postgres-password
+            - name: DATABASE_URL
+              value: 'postgresql://postgres:$(PG_PASSWORD)@postgres-svc:5432/postgres?schema=public'
           readinessProbe:
             initialDelaySeconds: 10 # Initial delay until the readiness is tested
             periodSeconds: 5 # How often to test
             httpGet:
               path: /healthz
-              port: 3541
-          livenessProbe:
-            initialDelaySeconds: 20 # Initial delay until the liveness is tested
-            periodSeconds: 5 # How often to test
-            httpGet:
-              path: /healthz
-              port: 3541
+              port: 3456
