@@ -9,7 +9,7 @@ on:
       - '.github/workflows/main.yaml'
 
 permissions:
-  contents: read
+  contents: write
   id-token: write
 
 defaults:
@@ -52,6 +52,7 @@ jobs:
       - run: gcloud --quiet auth configure-docker $REGISTRY
 
       - name: 'Get GKE credentials'
+        if: github.ref_name != 'main'
         uses: 'google-github-actions/get-gke-credentials@v3'
         with:
           cluster_name: '${{ env.GKE_CLUSTER }}'
@@ -76,22 +77,29 @@ jobs:
       - name: Set up Kustomize
         uses: imranismail/setup-kustomize@v3
 
+      - name: Use right image
+        run: |
+          kustomize edit set image todo-app=$APP_TAG
+          kustomize edit set image todo-backend=$BACKEND_TAG
+
+      - name: commit kustomization.yaml to GitHub
+        if: github.ref_name == 'main'
+        uses: EndBug/add-and-commit@v10
+        with:
+          add: 'the_project/kustomization.yaml'
+          message: New version released ${{ github.sha }}
+
       - name: Deploy
+        if: github.ref_name != 'main'
         env:
           PG_PASSWORD: ${{ secrets.PG_PASSWORD }}
         run: |
-          if [ $BRANCH = 'main' ]; then
-            kubectl config set-context --current --namespace=project
-          else
-            kubectl create namespace ${GITHUB_REF#refs/heads/} || true
-            kubectl config set-context --current --namespace=${GITHUB_REF#refs/heads/}
-            kustomize edit set namespace ${GITHUB_REF#refs/heads/}
+          kubectl create namespace ${GITHUB_REF#refs/heads/} || true
+          kubectl config set-context --current --namespace=${GITHUB_REF#refs/heads/}
+          kustomize edit set namespace ${GITHUB_REF#refs/heads/}
+        
+          kubectl create secret generic postgres-password --from-literal=PG_PASSWORD="$PG_PASSWORD" || true
           
-            kubectl create secret generic postgres-password --from-literal=PG_PASSWORD="$PG_PASSWORD" || true
-          fi
-          
-          kustomize edit set image todo-app=$APP_TAG
-          kustomize edit set image todo-backend=$BACKEND_TAG
           kustomize build . | kubectl apply -f -
           kubectl rollout status deployment $DEPLOYMENT_APP
           kubectl rollout status deployment $DEPLOYMENT_BACKEND
