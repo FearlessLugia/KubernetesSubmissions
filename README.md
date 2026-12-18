@@ -59,6 +59,12 @@ My solution for DevOps with Kubernetes at the University of Helsinki
 - [4.7](https://github.com/FearlessLugia/KubernetesSubmissions/tree/4.7)
 - [4.8](https://github.com/FearlessLugia/KubernetesSubmissions/tree/4.8)
 
+### Chapter 6
+
+- 5.1
+- [5.2](https://github.com/FearlessLugia/KubernetesSubmissions/tree/5.2/answers/5.2.md)
+
+
 ## Course Link
 
 [Material](https://courses.mooc.fi/org/uh-cs/courses/devops-with-kubernetes-2026)
