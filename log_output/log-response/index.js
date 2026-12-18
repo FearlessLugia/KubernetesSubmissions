@@ -29,12 +29,21 @@ app.use(async ctx => {
 
   const { data: pings } = await pingPong.get('/pings')
 
-  ctx.body = [
+  const output = [
     `file content: ${info}`,
     `env variable: MESSAGE=${process.env.MESSAGE}`,
     log,
-    pings
-  ].join('\n')
+    pings,
+  ]
+
+  if (process.env.GREETER_URL) {
+    const greeter = axios.create({ baseURL: process.env.GREETER_URL })
+    const { data: greeting } = await greeter.get('/')
+
+    output.push(`greetings: ${greeting}`)
+  }
+
+  ctx.body = output.join('\n')
   ctx.status = 200
 });
 

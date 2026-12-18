@@ -23,7 +23,7 @@ spec:
           imagePullPolicy: IfNotPresent
           env:
             - name: GREETING
-              value: 'Hello from v1'
+              value: 'Hello from version 1'
           readinessProbe:
             initialDelaySeconds: 10 # Initial delay until the readiness is tested
             periodSeconds: 5 # How often to test
@@ -56,7 +56,7 @@ spec:
           imagePullPolicy: IfNotPresent
           env:
             - name: GREETING
-              value: 'Olleh from v2'
+              value: 'Olleh from version 2'
           readinessProbe:
             initialDelaySeconds: 10 # Initial delay until the readiness is tested
             periodSeconds: 5 # How often to test
