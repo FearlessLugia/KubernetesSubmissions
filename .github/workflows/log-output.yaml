@@ -6,6 +6,7 @@ on:
       - '**'
     paths:
       - 'log_output/**'
+      - '.github/workflows/log-output.yaml'
 
 permissions:
   contents: write
@@ -17,20 +18,17 @@ defaults:
 
 env:
   PROJECT_ID: ${{ secrets.GKE_PROJECT }}
-  GKE_CLUSTER: dwk-cluster
-  GKE_ZONE: europe-north1-b
   REGISTRY: europe-north1-docker.pkg.dev
   REPOSITORY: my-repository
   IMAGE_GENERATOR: log-generator
   IMAGE_RESPONSE: log-response
-  DEPLOYMENT_APP: log-generator-dep
-  DEPLOYMENT_BACKEND: log-response-dep
   BRANCH: ${{ github.ref_name }}
 
 jobs:
   build-publish:
     name: Build, Push, Release
     runs-on: ubuntu-latest
+    environment: GKE_PROJECT
 
     steps:
       - name: Checkout
@@ -49,13 +47,6 @@ jobs:
 
       - run: gcloud --quiet auth configure-docker $REGISTRY
 
-      - name: 'Get GKE credentials'
-        uses: 'google-github-actions/get-gke-credentials@v3'
-        with:
-          cluster_name: '${{ env.GKE_CLUSTER }}'
-          project_id: '${{ env.PROJECT_ID }}'
-          location: '${{ env.GKE_ZONE }}'
-
       - name: 'Form the image names'
         run: |
           echo "GENERATOR_TAG=$REGISTRY/$PROJECT_ID/$REPOSITORY/$IMAGE_GENERATOR:$BRANCH-$GITHUB_SHA" >> $GITHUB_ENV
@@ -63,8 +54,8 @@ jobs:
 
       - name: Build
         run: |
-          docker build --tag $GENERATOR_TAG ./log_generator
-          docker build --tag $RESPONSE_TAG ./log_response
+          docker build --tag $GENERATOR_TAG ./log-generator
+          docker build --tag $RESPONSE_TAG ./log-response
 
       - name: Publish
         run: |
@@ -76,11 +67,11 @@ jobs:
 
       - name: Use right image
         run: |
-          kustomize edit set image log_generator=fearlesslugia/log_generator:$GITHUB_SHA
-          kustomize edit set image log_response=fearlesslugia/log_response:$GITHUB_SHA
+          kustomize edit set image log-generator=$GENERATOR_TAG
+          kustomize edit set image log-response=$RESPONSE_TAG
 
       - name: commit kustomization.yaml to GitHub
         uses: EndBug/add-and-commit@v10
         with:
-          add: 'kustomization.yaml'
+          add: 'log_output/kustomization.yaml'
           message: New version released ${{ github.sha }}
