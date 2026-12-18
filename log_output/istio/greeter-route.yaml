@@ -7,13 +7,13 @@ spec:
   parentRefs:
     - group: ""
       kind: Service
-      name: greeter
-      port: 3000
+      name: greeter-svc
+      port: 2345
   rules:
     - backendRefs:
-        - name: greeter-v1
-          port: 3000
-          weight: 90
-        - name: greeter-v2
-          port: 3000
-          weight: 10
+        - name: greeter-svc-v1
+          port: 2345
+          weight: 75
+        - name: greeter-svc-v2
+          port: 2345
+          weight: 25
