@@ -10,7 +10,7 @@ resources:
 images:
 - name: log-generator
   newName: europe-north1-docker.pkg.dev/dwk-gke-517823/my-repository/log-generator
-  newTag: main-3aa546409c8acd8e379d0dc7c6826f80ff7d7234
+  newTag: main-53894b54c88bdfd60dfe6979fbb7894d2227f640
 - name: log-response
   newName: europe-north1-docker.pkg.dev/dwk-gke-517823/my-repository/log-response
-  newTag: main-3aa546409c8acd8e379d0dc7c6826f80ff7d7234
+  newTag: main-53894b54c88bdfd60dfe6979fbb7894d2227f640
