@@ -21,6 +21,7 @@ spec:
       filters:
         - type: URLRewrite
           urlRewrite:
+            hostname: ping-pong-knative.exercises.172.19.0.3.sslip.io
             path:
               type: ReplacePrefixMatch
               replacePrefixMatch: /

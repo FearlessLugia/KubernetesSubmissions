@@ -49,7 +49,7 @@ spec:
                   name: log-configmap
                   key: message
             - name: PING_PONG_URL
-              value: 'http://ping-pong-svc:2345/'
+              value: 'http://ping-pong-knative.exercises.svc.cluster.local'
             - name: GREETER_URL
               value: 'http://greeter-svc:2345/'
             - name: FILE_DIR
